@@ -14,11 +14,7 @@ from .token_manager import get_headers
 logger = logging.getLogger(__name__)
 
 like_bp = Blueprint('like_bp', __name__)
-
-@like_bp.before_request
-def security_check():
-    if request.headers.get("X-API-Key") != "SUMU":
-        return jsonify({"error": "Unauthorized"}), 401        
+     
 _SERVERS = {}
 _token_cache = None
 
